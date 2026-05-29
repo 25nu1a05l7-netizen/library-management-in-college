@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Members - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h1><i class="fas fa-users"></i> Members</h1>
+        </div>
+        <div class="col-md-6">
+            <a href="/member/members/add" class="btn btn-success float-end">
+                <i class="fas fa-plus"></i> Add New Member
+            </a>
+        </div>
+    </div>
+
+    <!-- Search Form -->
+    <div class="dashboard-card mb-4">
+        <form method="GET" class="d-flex gap-2">
+            <input type="text" name="search" class="form-control" placeholder="Search by name, email, or department..." value="{{ search_query }}">
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-search"></i> Search
+            </button>
+            {% if search_query %}
+                <a href="/member/members" class="btn btn-secondary">
+                    <i class="fas fa-times"></i> Clear
+                </a>
+            {% endif %}
+        </form>
+    </div>
+
+    <!-- Members Table -->
+    <div class="table-container">
+        {% if members %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Fine Balance</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in members %}
+                            <tr>
+                                <td>
+                                    <strong>{{ member.name }}</strong><br>
+                                    <small class="text-muted">ID: LIB{{ "%05d"|format(member.id) }}</small>
+                                </td>
+                                <td>{{ member.email }}</td>
+                                <td>
+                                    <span class="badge {% if member.role == 'Student' %}bg-primary{% else %}bg-success{% endif %}">
+                                        {{ member.role }}
+                                    </span>
+                                </td>
+                                <td>{{ member.department }}</td>
+                                <td>
+                                    {% if member.fine_balance > 0 %}
+                                        <span class="badge bg-danger">Rs.{{ "%.2f"|format(member.fine_balance) }}</span>
+                                    {% else %}
+                                        <span class="badge bg-success">Clear</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="/member/members/{{ member.id }}" class="btn btn-sm btn-primary">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                    <a href="/member/members/{{ member.id }}/edit" class="btn btn-sm btn-warning">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            {% if pagination.pages > 1 %}
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        {% if pagination.has_prev %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page=1{% if search_query %}&search={{ search_query }}{% endif %}">First</a>
+                            </li>
+                        {% endif %}
+
+                        {% for page_num in range(1, pagination.pages + 1) %}
+                            {% if page_num == pagination.current_page %}
+                                <li class="page-item active">
+                                    <span class="page-link">{{ page_num }}</span>
+                                </li>
+                            {% elif page_num > pagination.current_page - 3 and page_num < pagination.current_page + 3 %}
+                                <li class="page-item">
+                                    <a class="page-link" href="?page={{ page_num }}{% if search_query %}&search={{ search_query }}{% endif %}">{{ page_num }}</a>
+                                </li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if pagination.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ pagination.next_page }}{% if search_query %}&search={{ search_query }}{% endif %}">Next</a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </nav>
+            {% endif %}
+        {% else %}
+            <div class="text-center py-5">
+                <i class="fas fa-inbox" style="font-size: 3rem; color: #ccc;"></i>
+                <p class="text-muted mt-3">No members found.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

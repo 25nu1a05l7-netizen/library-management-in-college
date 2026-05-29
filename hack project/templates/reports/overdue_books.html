@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Overdue Books Report - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4"><i class="fas fa-exclamation-triangle"></i> Overdue Books Report</h1>
+
+    <div class="dashboard-card mb-4 stat-card">
+        <div class="stat-number" style="color: #e74c3c;">Rs.{{ "%.2f"|format(total_overdue_fine) }}</div>
+        <div class="stat-label">Total Overdue Fine</div>
+    </div>
+
+    <div class="table-container">
+        {% if overdue_books %}
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Book</th>
+                        <th>Due Date</th>
+                        <th>Days Overdue</th>
+                        <th>Fine</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in overdue_books %}
+                        <tr>
+                            <td><a href="/member/members/{{ item.transaction.member.id }}">{{ item.transaction.member.name }}</a></td>
+                            <td>{{ item.transaction.book.title }}</td>
+                            <td>{{ item.transaction.due_date.strftime('%d-%m-%Y') }}</td>
+                            <td><span class="badge bg-danger">{{ item.overdue_days }} days</span></td>
+                            <td>Rs.{{ "%.2f"|format(item.fine_amount) }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted text-center py-5">No overdue books.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

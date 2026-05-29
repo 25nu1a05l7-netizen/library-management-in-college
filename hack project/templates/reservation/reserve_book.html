@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve Book - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="form-container">
+        <div class="text-center mb-4">
+            <i class="fas fa-clock" style="font-size: 3rem; color: #f39c12;"></i>
+            <h2 class="mt-3">Reserve a Book</h2>
+            <p class="text-muted">Reserve unavailable books to get notified when they're available</p>
+        </div>
+
+        <form method="POST">
+            <div class="mb-3">
+                <label for="book_id" class="form-label">Select Book *</label>
+                {% if books %}
+                    <select class="form-select" id="book_id" name="book_id" required>
+                        <option value="">Choose an unavailable book...</option>
+                        {% for book in books %}
+                            <option value="{{ book.id }}" {% if selected_book_id == book.id %}selected{% endif %}>
+                                {{ book.title }} by {{ book.author }} - {{ book.genre }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                {% else %}
+                    <div class="alert alert-warning">
+                        No books are currently unavailable for reservation. Browse the catalogue to issue available books.
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <strong>How it works:</strong><br>
+                ✓ You can reserve unavailable books<br>
+                ✓ You'll be notified when the book becomes available<br>
+                ✓ You have 7 days to collect the book<br>
+                ✓ Maximum 1 reservation per book per member
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="/catalogue/books" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check"></i> Reserve Book
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

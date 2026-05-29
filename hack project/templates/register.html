@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="form-container">
+                <div class="text-center mb-4">
+                    <i class="fas fa-user-plus" style="font-size: 3rem; color: #3498db;"></i>
+                    <h2 class="mt-3">Register as Member</h2>
+                    <p class="text-muted">Create your library account</p>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password *</label>
+                        <input type="password" class="form-control" id="password" name="password" minlength="6" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Confirm Password *</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password" minlength="6" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" name="phone">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="role" class="form-label">Role *</label>
+                        <select class="form-select" id="role" name="role" required>
+                            <option value="">Select Role</option>
+                            <option value="Student">Student</option>
+                            <option value="Faculty">Faculty</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="department" class="form-label">Department *</label>
+                        <input type="text" class="form-control" id="department" name="department" placeholder="e.g., Computer Science" required>
+                    </div>
+
+                    <div id="student-fields" style="display: none;">
+                        <div class="mb-3">
+                            <label for="course" class="form-label">Course</label>
+                            <input type="text" class="form-control" id="course" name="course" placeholder="e.g., B.Tech CSE">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="year" class="form-label">Year</label>
+                            <select class="form-select" id="year" name="year">
+                                <option value="">Select Year</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> After registration, login with your email and password.
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-3">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </form>
+
+                <hr>
+                
+                <p class="text-center text-muted">
+                    Already have an account? <a href="{{ url_for('auth.login') }}" class="text-primary">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const roleSelect = document.getElementById('role');
+    const studentFields = document.getElementById('student-fields');
+    const courseInput = document.getElementById('course');
+    const yearSelect = document.getElementById('year');
+
+    roleSelect.addEventListener('change', function() {
+        if (this.value === 'Student') {
+            studentFields.style.display = 'block';
+            courseInput.required = true;
+            yearSelect.required = true;
+        } else {
+            studentFields.style.display = 'none';
+            courseInput.required = false;
+            yearSelect.required = false;
+        }
+    });
+</script>
+{% endblock %}

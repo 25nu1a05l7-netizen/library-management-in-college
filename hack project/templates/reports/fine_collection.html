@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Fine Collection Report - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4"><i class="fas fa-money-bill-wave"></i> Fine Collection Report</h1>
+
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="dashboard-card stat-card">
+                <div class="stat-number" style="color: #27ae60;">Rs.{{ "%.2f"|format(total_pending_fines) }}</div>
+                <div class="stat-label">Total Pending Fines</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="dashboard-card">
+                <h5>Monthly Fine Collection</h5>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Month</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for data in months_data %}
+                            <tr>
+                                <td>{{ data.month }}</td>
+                                <td>Rs.{{ "%.2f"|format(data.fine_amount) }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="dashboard-card">
+                <h5>Members with Pending Fines</h5>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Fine Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for member in members_with_fines[:10] %}
+                            <tr>
+                                <td>{{ member.name }}</td>
+                                <td><span class="badge bg-danger">Rs.{{ "%.2f"|format(member.fine_balance) }}</span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

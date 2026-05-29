@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Top Readers - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4"><i class="fas fa-medal"></i> Leaderboard - Top Readers</h1>
+    <p class="text-muted">Members who borrowed the most books</p>
+
+    {% if top_readers %}
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Member</th>
+                        <th>Department</th>
+                        <th>Books Borrowed</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for reader in top_readers %}
+                        <tr>
+                            <td>
+                                {% if loop.index == 1 %}
+                                    <span class="badge bg-warning" style="font-size: 1.2rem;">🥇</span>
+                                {% elif loop.index == 2 %}
+                                    <span class="badge bg-secondary" style="font-size: 1.2rem;">🥈</span>
+                                {% elif loop.index == 3 %}
+                                    <span class="badge bg-danger" style="font-size: 1.2rem;">🥉</span>
+                                {% else %}
+                                    <strong>#{{ loop.index }}</strong>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <strong>{{ reader.name }}</strong><br>
+                                <small class="text-muted">LIB{{ "%05d"|format(reader.id) }}</small>
+                            </td>
+                            <td>{{ reader.department }}</td>
+                            <td>
+                                <span class="badge bg-primary">{{ reader.borrow_count }}</span>
+                            </td>
+                            <td>
+                                <a href="/member/members/{{ reader.id }}" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-eye"></i> Profile
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="dashboard-card text-center py-5">
+            <p class="text-muted">No reader data available.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

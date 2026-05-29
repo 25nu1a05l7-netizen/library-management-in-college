@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    {% if user_type == 'librarian' %}
+        <!-- LIBRARIAN DASHBOARD -->
+        <h1 class="mb-4"><i class="fas fa-tachometer-alt"></i> Librarian Dashboard</h1>
+        
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-2">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #3498db;">{{ stats.total_books }}</div>
+                    <div class="stat-label">Total Books</div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #2ecc71;">{{ stats.available_books }}</div>
+                    <div class="stat-label">Available</div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #e74c3c;">{{ stats.total_members }}</div>
+                    <div class="stat-label">Members</div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #f39c12;">{{ stats.active_transactions }}</div>
+                    <div class="stat-label">Active Issues</div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #e67e22;">{{ stats.overdue_transactions }}</div>
+                    <div class="stat-label">Overdue</div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #9b59b6;">{{ stats.pending_reservations }}</div>
+                    <div class="stat-label">Reservations</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Top Borrowed Books -->
+            <div class="col-lg-6">
+                <div class="dashboard-card">
+                    <h5 class="mb-3"><i class="fas fa-fire"></i> Top Borrowed Books</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Book</th>
+                                    <th>Borrows</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for book in top_books %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ book.title }}</strong><br>
+                                            <small class="text-muted">by {{ book.author }}</small>
+                                        </td>
+                                        <td><span class="badge bg-primary">{{ book.borrow_count }}</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Readers -->
+            <div class="col-lg-6">
+                <div class="dashboard-card">
+                    <h5 class="mb-3"><i class="fas fa-users"></i> Top Readers</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Books</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for member in top_readers %}
+                                    <tr>
+                                        <td>
+                                            <strong>{{ member.name }}</strong><br>
+                                            <small class="text-muted">{{ member.department }}</small>
+                                        </td>
+                                        <td><span class="badge bg-success">{{ member.borrow_count }}</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    {% elif user_type == 'member' %}
+        <!-- MEMBER DASHBOARD -->
+        <h1 class="mb-4"><i class="fas fa-home"></i> Welcome, {{ member.name }}!</h1>
+        
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #3498db;">{{ stats.active_books }}</div>
+                    <div class="stat-label">Current Books</div>
+                    <small class="text-muted">(Max: 3)</small>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #2ecc71;">{{ stats.completed_transactions }}</div>
+                    <div class="stat-label">Total Borrowed</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #e74c3c;">{{ stats.overdue_books }}</div>
+                    <div class="stat-label">Overdue</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dashboard-card stat-card">
+                    <div class="stat-number" style="color: #f39c12;">Rs.{{ "%.2f"|format(stats.fine_balance) }}</div>
+                    <div class="stat-label">Fine Balance</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Current Books -->
+            <div class="col-lg-6">
+                <div class="dashboard-card">
+                    <h5 class="mb-3"><i class="fas fa-book-open"></i> Currently Issued Books</h5>
+                    {% if active_transactions %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Book</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for transaction in active_transactions %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ transaction.book.title }}</strong><br>
+                                                <small class="text-muted">{{ transaction.book.author }}</small>
+                                            </td>
+                                            <td>{{ transaction.due_date.strftime('%d-%m-%Y') }}</td>
+                                            <td>
+                                                {% if transaction.is_overdue() %}
+                                                    <span class="badge bg-danger">{{ transaction.get_overdue_days() }} days overdue</span>
+                                                {% else %}
+                                                    <span class="badge bg-success">On Time</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <a href="{{ url_for('transaction.return_book_page', transaction_id=transaction.id) }}" class="btn btn-sm btn-success">
+                                                    Return
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center py-4">
+                            <i class="fas fa-smile-wink"></i> No active books. Start exploring!
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Reservations -->
+            <div class="col-lg-6">
+                <div class="dashboard-card">
+                    <h5 class="mb-3"><i class="fas fa-clock"></i> My Reservations</h5>
+                    {% if pending_reservations %}
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Book</th>
+                                        <th>Position</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for reservation in pending_reservations %}
+                                        <tr>
+                                            <td>
+                                                <strong>{{ reservation.book.title }}</strong><br>
+                                                <small class="text-muted">{{ reservation.book.author }}</small>
+                                            </td>
+                                            <td>
+                                                {% set position = loop.index %}
+                                                <span class="badge bg-primary">#{{ position }}</span>
+                                            </td>
+                                            <td>
+                                                <form method="POST" action="{{ url_for('reservation.cancel_reservation', reservation_id=reservation.id) }}" style="display: inline;">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Cancel this reservation?')">
+                                                        Cancel
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p class="text-muted text-center py-4">
+                            <i class="fas fa-check"></i> No active reservations.
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="dashboard-card text-center">
+                    <i class="fas fa-book-open" style="font-size: 2.5rem; color: #3498db; margin-bottom: 15px;"></i>
+                    <h5>Browse Catalogue</h5>
+                    <p class="text-muted">Explore our collection</p>
+                    <a href="/catalogue/books" class="btn btn-primary btn-sm">Browse</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dashboard-card text-center">
+                    <i class="fas fa-star" style="font-size: 2.5rem; color: #f39c12; margin-bottom: 15px;"></i>
+                    <h5>Recommendations</h5>
+                    <p class="text-muted">Personalized suggestions</p>
+                    <a href="{{ url_for('recommendation.recommendations_for_you') }}" class="btn btn-primary btn-sm">View</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="dashboard-card text-center">
+                    <i class="fas fa-fire" style="font-size: 2.5rem; color: #e74c3c; margin-bottom: 15px;"></i>
+                    <h5>Trending Books</h5>
+                    <p class="text-muted">Most popular now</p>
+                    <a href="{{ url_for('recommendation.trending_books') }}" class="btn btn-primary btn-sm">View</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

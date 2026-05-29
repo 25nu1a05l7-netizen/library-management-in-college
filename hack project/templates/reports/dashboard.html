@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Reports Dashboard - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4"><i class="fas fa-chart-bar"></i> Reports & Analytics</h1>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-2">
+            <div class="dashboard-card stat-card">
+                <div class="stat-number" style="color: #3498db;">{{ stats.total_transactions }}</div>
+                <div class="stat-label">Total Transactions</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="dashboard-card stat-card">
+                <div class="stat-number" style="color: #2ecc71;">{{ stats.total_returned }}</div>
+                <div class="stat-label">Returned</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="dashboard-card stat-card">
+                <div class="stat-number" style="color: #f39c12;">{{ stats.active_transactions }}</div>
+                <div class="stat-label">Active</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="dashboard-card stat-card">
+                <div class="stat-number" style="color: #e74c3c;">{{ stats.overdue_transactions }}</div>
+                <div class="stat-label">Overdue</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="dashboard-card stat-card">
+                <div class="stat-number" style="color: #9b59b6;">Rs.{{ "%.2f"|format(stats.monthly_fine_collection) }}</div>
+                <div class="stat-label">Fine (Month)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Links -->
+    <div class="row">
+        <div class="col-md-3 mb-3">
+            <a href="/reports/most-borrowed" class="card dashboard-card text-decoration-none text-dark h-100">
+                <div class="text-center">
+                    <i class="fas fa-fire" style="font-size: 2rem; color: #e74c3c;"></i>
+                    <h5 class="mt-2">Most Borrowed</h5>
+                    <p class="text-muted">Top books by borrowing frequency</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/reports/top-readers" class="card dashboard-card text-decoration-none text-dark h-100">
+                <div class="text-center">
+                    <i class="fas fa-medal" style="font-size: 2rem; color: #f39c12;"></i>
+                    <h5 class="mt-2">Top Readers</h5>
+                    <p class="text-muted">Members who borrowed the most</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/reports/overdue-books" class="card dashboard-card text-decoration-none text-dark h-100">
+                <div class="text-center">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 2rem; color: #e74c3c;"></i>
+                    <h5 class="mt-2">Overdue Books</h5>
+                    <p class="text-muted">Books not returned on time</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/reports/fine-collection" class="card dashboard-card text-decoration-none text-dark h-100">
+                <div class="text-center">
+                    <i class="fas fa-money-bill-wave" style="font-size: 2rem; color: #27ae60;"></i>
+                    <h5 class="mt-2">Fine Collection</h5>
+                    <p class="text-muted">Monthly fine collection analysis</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/reports/member-activity" class="card dashboard-card text-decoration-none text-dark h-100">
+                <div class="text-center">
+                    <i class="fas fa-users" style="font-size: 2rem; color: #3498db;"></i>
+                    <h5 class="mt-2">Member Activity</h5>
+                    <p class="text-muted">Member statistics and activity</p>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-3 mb-3">
+            <a href="/reports/inventory" class="card dashboard-card text-decoration-none text-dark h-100">
+                <div class="text-center">
+                    <i class="fas fa-boxes" style="font-size: 2rem; color: #9b59b6;"></i>
+                    <h5 class="mt-2">Inventory</h5>
+                    <p class="text-muted">Current stock and availability</p>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Overdue Books Alert -->
+    {% if overdue_transactions %}
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="dashboard-card">
+                    <h5 class="mb-3" style="color: #e74c3c;"><i class="fas fa-exclamation-circle"></i> Recent Overdue Books</h5>
+                    <div class="table-responsive">
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Book</th>
+                                    <th>Days Overdue</th>
+                                    <th>Fine</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for trans in overdue_transactions[:5] %}
+                                    <tr>
+                                        <td>{{ trans.member.name }}</td>
+                                        <td>{{ trans.book.title }}</td>
+                                        <td><span class="badge bg-danger">{{ trans.get_overdue_days() }}</span></td>
+                                        <td>Rs.{{ (trans.get_overdue_days() * 2) }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

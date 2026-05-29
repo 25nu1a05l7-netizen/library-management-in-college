@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendations - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4"><i class="fas fa-star"></i> Personalized Recommendations</h1>
+
+    {% if not has_history %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            Start borrowing books to get personalized recommendations based on your reading history!
+        </div>
+    {% endif %}
+
+    {% if recommendations %}
+        <div class="row">
+            {% for book in recommendations %}
+                <div class="col-md-4 mb-4">
+                    <div class="dashboard-card">
+                        <div class="text-center mb-3">
+                            <i class="fas fa-book" style="font-size: 3rem; color: #3498db;"></i>
+                        </div>
+                        <h5>{{ book.title }}</h5>
+                        <p class="text-muted">
+                            by <strong>{{ book.author }}</strong><br>
+                            <span class="badge bg-info">{{ book.genre }}</span>
+                        </p>
+                        
+                        {% if book.quantity_available > 0 %}
+                            <p class="text-success"><i class="fas fa-check"></i> Available</p>
+                        {% else %}
+                            <p class="text-danger"><i class="fas fa-times"></i> Not Available</p>
+                        {% endif %}
+
+                        <div class="d-grid gap-2">
+                            <a href="/catalogue/books/{{ book.id }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-eye"></i> View Details
+                            </a>
+                            {% if book.quantity_available > 0 %}
+                                <form method="POST" action="/transaction/issue">
+                                    <input type="hidden" name="book_id" value="{{ book.id }}">
+                                    <button type="submit" class="btn btn-success btn-sm w-100">
+                                        <i class="fas fa-arrow-down"></i> Issue
+                                    </button>
+                                </form>
+                            {% else %}
+                                <a href="{{ url_for('reservation.reserve_book_page', book_id=book.id) }}" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-clock"></i> Reserve
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="dashboard-card text-center py-5">
+            <i class="fas fa-inbox" style="font-size: 3rem; color: #ccc;"></i>
+            <p class="text-muted mt-3">No recommendations available yet. Start reading!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

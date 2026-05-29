@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Top Readers - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4"><i class="fas fa-medal"></i> Top Readers Report</h1>
+
+    <div class="table-container">
+        {% if readers %}
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Member</th>
+                        <th>Department</th>
+                        <th>Books Borrowed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for member, count in readers %}
+                        <tr>
+                            <td><strong>#{{ loop.index }}</strong></td>
+                            <td><a href="/member/members/{{ member.id }}">{{ member.name }}</a></td>
+                            <td>{{ member.department }}</td>
+                            <td><span class="badge bg-success">{{ count }}</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted">No data available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

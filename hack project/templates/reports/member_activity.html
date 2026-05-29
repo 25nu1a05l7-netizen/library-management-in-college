@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Member Activity Report - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <h1 class="mb-4"><i class="fas fa-users"></i> Member Activity Report</h1>
+
+    <div class="table-container">
+        {% if member_stats %}
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Member</th>
+                        <th>Total Borrowed</th>
+                        <th>Current Issued</th>
+                        <th>Overdue</th>
+                        <th>Fine Balance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for stat in member_stats[:20] %}
+                        <tr>
+                            <td><a href="/member/members/{{ stat.member.id }}">{{ stat.member.name }}</a></td>
+                            <td><span class="badge bg-primary">{{ stat.total_borrowed }}</span></td>
+                            <td><span class="badge bg-info">{{ stat.current_issued }}</span></td>
+                            <td><span class="badge bg-{% if stat.overdue_count > 0 %}danger{% else %}success{% endif %}">{{ stat.overdue_count }}</span></td>
+                            <td><span class="badge bg-{% if stat.fine_balance > 0 %}danger{% else %}success{% endif %}">Rs.{{ "%.2f"|format(stat.fine_balance) }}</span></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted">No data available.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

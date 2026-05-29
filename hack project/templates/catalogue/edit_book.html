@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Book - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container">
+        <div class="text-center mb-4">
+            <i class="fas fa-edit" style="font-size: 3rem; color: #3498db;"></i>
+            <h2 class="mt-3">Edit Book</h2>
+            <p class="text-muted">Update book details</p>
+        </div>
+
+        <form method="POST">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title *</label>
+                        <input type="text" class="form-control" id="title" name="title" value="{{ book.title }}" required>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="author" class="form-label">Author *</label>
+                        <input type="text" class="form-control" id="author" name="author" value="{{ book.author }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="isbn" class="form-label">ISBN</label>
+                        <input type="text" class="form-control" id="isbn" name="isbn" value="{{ book.isbn }}" disabled>
+                        <small class="text-muted">ISBN cannot be changed</small>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="genre" class="form-label">Genre *</label>
+                        <input type="text" class="form-control" id="genre" name="genre" value="{{ book.genre }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="publication_year" class="form-label">Publication Year</label>
+                        <input type="number" class="form-control" id="publication_year" name="publication_year" value="{{ book.publication_year }}" min="1900" max="2099">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="edition" class="form-label">Edition</label>
+                        <input type="text" class="form-control" id="edition" name="edition" value="{{ book.edition or '' }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label for="quantity_total" class="form-label">Total Quantity</label>
+                        <input type="number" class="form-control" id="quantity_total" name="quantity_total" value="{{ book.quantity_total }}" min="1">
+                        <small class="text-muted">Currently issued: {{ book.quantity_total - book.quantity_available }}</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="3">{{ book.description or '' }}</textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="tags" class="form-label">Tags (comma-separated)</label>
+                <input type="text" class="form-control" id="tags" name="tags" value="{{ book.tags or '' }}">
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="/catalogue/books/{{ book.id }}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

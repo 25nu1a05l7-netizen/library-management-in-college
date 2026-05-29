@@ -1,0 +1,29 @@
+
+============================================================
+Initializing sample data...
+============================================================
+
+✓ Created 5 sample members
+✓ Created 10 sample books
+✓ Created 5 sample transactions
+✓ Created 2 sample reservations
+
+============================================================
+Sample data initialization complete!
+============================================================
+
+📚 LIBRARIAN LOGIN CREDENTIALS:
+   Username: librarian
+   Password: lib@2024
+
+👤 MEMBER LOGIN:
+   Email: Use any member email from above
+   Password: Use member ID (e.g., 1, 2, 3, etc.)
+
+============================================================
+
+ * Serving Flask app 'app'
+ * Debug mode: on
+Address already in use
+Port 5000 is in use by another program. Either identify and stop that program, or start the server with a different port.
+On macOS, try disabling the 'AirPlay Receiver' service from System Preferences -> Sharing.

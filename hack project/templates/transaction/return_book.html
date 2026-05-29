@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Return Book - Library Management System{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="form-container" style="max-width: 600px;">
+        <div class="text-center mb-4">
+            <i class="fas fa-arrow-up" style="font-size: 3rem; color: #2ecc71;"></i>
+            <h2 class="mt-3">Return Book</h2>
+        </div>
+
+        <div class="alert alert-info">
+            <h5>Transaction Details</h5>
+            <p>
+                <strong>Member:</strong> {{ transaction.member.name }}<br>
+                <strong>Book:</strong> {{ transaction.book.title }}<br>
+                <strong>Issue Date:</strong> {{ transaction.issue_date.strftime('%d-%m-%Y') }}<br>
+                <strong>Due Date:</strong> {{ transaction.due_date.strftime('%d-%m-%Y') }}<br>
+            </p>
+        </div>
+
+        {% if transaction.is_overdue() %}
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-triangle"></i>
+                <strong>OVERDUE!</strong> This book is {{ transaction.get_overdue_days() }} day(s) overdue.<br>
+                <strong>Fine Amount:</strong> Rs.{{ (transaction.get_overdue_days() * 2) }}
+            </div>
+        {% else %}
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> Book is returned on time. No fine charged.
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-check"></i> Confirm Return
+                </button>
+                <a href="/transaction/transactions" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
